@@ -1,0 +1,71 @@
+{
+    "name": "kitze/gifs-so",
+    "description": "Official PHP 8.2+ and Laravel SDK for the gifs.so reaction GIF REST API.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "gifs",
+        "gifs-so",
+        "gif-api",
+        "reaction-gifs",
+        "tenor-alternative",
+        "laravel",
+        "sdk"
+    ],
+    "homepage": "https://gifs.so",
+    "authors": [
+        {
+            "name": "Kitze",
+            "homepage": "https://kitze.io"
+        }
+    ],
+    "support": {
+        "docs": "https://gifs.so/docs",
+        "issues": "https://github.com/kitze/gifs-so-php/issues",
+        "source": "https://github.com/kitze/gifs-so-php"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0"
+    },
+    "suggest": {
+        "illuminate/support": "Required only for Laravel auto-discovery, service provider, and Gifs facade.",
+        "psr/http-client": "Required only when using Psr18Transport with Guzzle, Symfony HttpClient, or another PSR-18 client.",
+        "psr/http-factory": "Required only when using Psr18Transport."
+    },
+    "autoload": {
+        "psr-4": {
+            "Kitze\\GifsSo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kitze\\GifsSo\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kitze\\GifsSo\\Laravel\\GifsServiceProvider"
+            ],
+            "aliases": {
+                "Gifs": "Kitze\\GifsSo\\Laravel\\Facades\\Gifs"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
